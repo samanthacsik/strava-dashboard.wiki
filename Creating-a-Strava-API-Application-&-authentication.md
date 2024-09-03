@@ -13,13 +13,15 @@ If you're looking to work with your own Strava data, the most challenging part (
 
     5.  Provide an Authorized Callback Domain (I wrote `localhost`)
 
-Once you save your API Application information, you'll be provided with both a `Client Secret` and an `Access Token`, both of which you need in order to scrape your data. Using the `rStrava` package makes it pretty easy to do so. The first step is to create a "Strava Token", using the following code:
+Once you save your API Application information, you'll be provided with both a `Client Secret` and an `Access Token`, both of which you need in order to scrape your data. Using the [`{rStrava}` package](https://github.com/fawda123/rStrava) makes it pretty easy to do so. The first step is to create a "Strava Token", using the following code:
 
-```{r, eval = FALSE}
+```
+# save your app name, client ID, and secret (NOTE: I've saved these vars to a separate `keys.R` file, which I source in and add to my `.gitignore`) ----
 app_name <- "<APP NAME>"
 app_client_id <- "<CLIENT ID>"
 app_secret <- "<CLIENT SECRET>"
 
+# use them for account authentication / to create your token ----
 my_token <- httr::config(token = strava_oauth(app_name, app_client_id, app_secret,
                                               app_scope = "activity:read_all"))
 ```
